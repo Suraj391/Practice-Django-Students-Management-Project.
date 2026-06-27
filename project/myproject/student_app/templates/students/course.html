@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Courses</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#667eea,#764ba2,#ff6b6b);
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.card{
+    width:280px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:80px;
+    height:80px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#764ba2;
+    margin-bottom:10px;
+}
+
+p{
+    color:#555;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:22px;
+    color:#28a745;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(45deg,#667eea,#764ba2);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.back{
+    display:inline-block;
+    margin-top:40px;
+    padding:12px 25px;
+    background:white;
+    color:#764ba2;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.back:hover{
+    background:#f1f1f1;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Programming Language Courses</h1>
+
+<div class="container">
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
+        <h2>Python</h2>
+        <p>Learn Python from Beginner to Advanced.</p>
+        <div class="price">₹999</div>
+       <button onclick="payCourse(999)">Buy Now</button> <!-- Python -->
+    </div>
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg">
+        <h2>Java</h2>
+        <p>Core Java, JDBC, OOP and Projects.</p>
+        <div class="price">₹1299</div>
+        <button onclick="payCourse(1299)">Buy Now</button> <!-- Java -->
+    </div>
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+        <h2>HTML</h2>
+        <p>Learn HTML5 from scratch.</p>
+        <div class="price">₹699</div>
+        <button onclick="payCourse(699)">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+        <h2>CSS</h2>
+        <p>Create modern and responsive websites.</p>
+        <div class="price">₹699</div>
+        <button onclick="payCourse(699)">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+        <h2>JavaScript</h2>
+        <p>Master JavaScript and DOM.</p>
+        <div class="price">₹1199</div>
+        <button onclick="payCourse(1199)">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg">
+        <h2>C Programming</h2>
+        <p>Learn C Programming with examples.</p>
+        <div class="price">₹799</div>
+        <button onclick="payCourse(799)">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg">
+        <h2>C++</h2>
+        <p>Object Oriented Programming with C++.</p>
+        <div class="price">₹999</div>
+        <button onclick="payCourse(999)">Buy Now</button>
+    </div>
+
+</div>
+
+<div style="text-align:center;">
+    <a href="{% url 'index' %}" class="back">⬅ Back to Home</a>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+function payCourse(price){
+    var options = {
+        "key": "rzp_test_T0auqbBiS4PgCR", // Test Key ID
+        "amount": price * 100, // paise mein convert
+        "currency": "INR",
+        "name": "Programming Courses",
+        "description": "Course Purchase",
+        "image": "https://example.com/logo.png",
+        "callback_url": "https://your-callback-url.com/",
+        "prefill": {
+            "name": "Suraj",
+            "email": "surajchandravanshi391@gmail.com",
+            "contact": "7667153755"
+        },
+        "theme": {
+            "color": "#3399cc"
+        },
+        // Handler function yahin likhna hai
+        "handler": function (response){
+            alert("Payment ID: " + response.razorpay_payment_id);
+            alert("Order ID: " + response.razorpay_order_id);
+            alert("Signature: " + response.razorpay_signature);
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    rzp1.open();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2,#ff6b6b);
+}
+
+.container{
+    width:500px;
+    background:#fff;
+    padding:40px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    border-top:8px solid #ff6b6b;
+}
+
+h1{
+    color:#764ba2;
+    margin-bottom:10px;
+}
+
+p{
+    color:#666;
+    margin-bottom:30px;
+    font-size:16px;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.register{
+    background:linear-gradient(45deg,#667eea,#764ba2);
+}
+
+.details{
+    background:linear-gradient(45deg,#ff6b6b,#ff8e53);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.footer{
+    margin-top:25px;
+    color:#777;
+    font-size:14px;
+}
+.course{
+    background:linear-gradient(45deg,#28a745,#20c997);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Management System</h1>
+
+    
+    <a href="{% url 'registration' %}" class="btn register">
+        ➕ Register Student
+    </a>
+
+    <a href="{% url 'student_details' %}" class="btn details">
+        📋 View Student Details
+    </a>
+    <a href="{% url 'course' %}" class="btn course">
+    💻 Programming Courses
+    </a>
+
+    <div class="footer">
+        © 2026 Student Management System
+    </div>
+
+</div>
+
+</body>
+</html>
+
